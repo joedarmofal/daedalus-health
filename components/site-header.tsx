@@ -1,38 +1,77 @@
 "use client";
 
 import { CompassStar } from "@/components/compass-star";
+import { resolveOrgSlug } from "@/lib/org";
 import { createClient } from "@/utils/supabase/client";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const navLinks = [
+const publicNavLinks = [
   { href: "/#services", label: "Advisory" },
   { href: "/#governance", label: "Governance" },
-  { href: "/emergency-services", label: "Emergency Services" },
   { href: "/#about", label: "About" },
   { href: "/flight-envelope", label: "Flight Envelope" },
   { href: "/trust", label: "Trust" },
 ];
 
+const emergencyServicesLink = {
+  href: "/emergency-services",
+  label: "Emergency Services",
+};
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+  const [hasPartnerAccess, setHasPartnerAccess] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     const supabase = createClient();
 
-    supabase.auth.getUser().then(({ data }) => {
-      if (!cancelled) {
-        setIsSuperAdmin(data.user?.app_metadata?.is_super_admin === true);
+    async function syncAccess() {
+      const { data } = await supabase.auth.getUser();
+      if (cancelled) {
+        return;
       }
+
+      const user = data.user;
+      setIsSuperAdmin(user?.app_metadata?.is_super_admin === true);
+
+      if (!user) {
+        setHasPartnerAccess(false);
+        return;
+      }
+
+      const orgSlug = await resolveOrgSlug(supabase, user);
+      if (!cancelled) {
+        setHasPartnerAccess(Boolean(orgSlug));
+      }
+    }
+
+    void syncAccess();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      window.setTimeout(() => {
+        void syncAccess();
+      }, 0);
     });
 
     return () => {
       cancelled = true;
+      subscription.unsubscribe();
     };
   }, []);
+
+  const navLinks = hasPartnerAccess
+    ? [
+        ...publicNavLinks.slice(0, 2),
+        emergencyServicesLink,
+        ...publicNavLinks.slice(2),
+      ]
+    : publicNavLinks;
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#C4A574]/40 bg-[#F9F8F3]/97 text-[#1A2B3C] backdrop-blur-md">
