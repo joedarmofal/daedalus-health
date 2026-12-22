@@ -27,8 +27,8 @@ export function SiteFooter() {
           <Link href="/#about" className="hover:text-[#C4A574]">
             About
           </Link>
-          <Link href="/middle-course" className="hover:text-[#C4A574]">
-            The Middle Course
+          <Link href="/flight-envelope" className="hover:text-[#C4A574]">
+            The Daedalus Flight Envelope
           </Link>
           <Link href="/privacy" className="hover:text-[#C4A574]">
             Privacy Policy

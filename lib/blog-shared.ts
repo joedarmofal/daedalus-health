@@ -1,7 +1,7 @@
-export const BLOG_NAME = "The Middle Course";
-export const BLOG_PATH = "/middle-course";
+export const BLOG_NAME = "The Daedalus Flight Envelope";
+export const BLOG_PATH = "/flight-envelope";
 export const BLOG_TAGLINE =
-  "Notes on flying the middle course of clinical AI — neither too low for the work, nor so high that judgment leaves the controls.";
+  "Notes on the safe operating limits of clinical AI — the ceiling, the floor, and the human hand that keeps the work inside them.";
 
 export const BLOG_STATUSES = [
   { id: "draft", label: "Draft" },

@@ -11,7 +11,7 @@ const navLinks = [
   { href: "/#governance", label: "Governance" },
   { href: "/emergency-services", label: "Emergency Services" },
   { href: "/#about", label: "About" },
-  { href: "/middle-course", label: "Middle Course" },
+  { href: "/flight-envelope", label: "Flight Envelope" },
   { href: "/trust", label: "Trust" },
 ];
 
@@ -39,7 +39,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-serif text-[15px] font-semibold tracking-[0.2em] text-[#1A2B3C]"
+          className="flex items-center gap-2.5 whitespace-nowrap font-serif text-[15px] font-semibold tracking-[0.2em] text-[#1A2B3C]"
         >
           <span className="flex size-9 items-center justify-center text-[#C4A574]">
             <CompassStar className="size-8" />
@@ -47,19 +47,19 @@ export function SiteHeader() {
           DAEDALUS HEALTH
         </Link>
 
-        <nav className="hidden items-center gap-8 text-[13px] font-medium tracking-[0.16em] text-[#1A2B3C]/72 md:flex">
+        <nav className="hidden items-center gap-5 text-[13px] font-medium tracking-[0.14em] text-[#1A2B3C]/72 lg:flex xl:gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="uppercase transition-colors hover:text-[#C4A574]"
+              className="whitespace-nowrap uppercase transition-colors hover:text-[#C4A574]"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {isSuperAdmin ? (
             <Link
               href="/admin"
@@ -70,7 +70,7 @@ export function SiteHeader() {
           ) : null}
           <Link
             href="/login"
-            className="inline-flex items-center rounded-sm border border-[#C4A574] px-4 py-2 text-sm font-medium tracking-wide text-[#C4A574] transition duration-200 ease-out hover:bg-[#C4A574] hover:text-[#1A2B3C]"
+            className="inline-flex items-center whitespace-nowrap rounded-sm border border-[#C4A574] px-4 py-2 text-sm font-medium tracking-wide text-[#C4A574] transition duration-200 ease-out hover:bg-[#C4A574] hover:text-[#1A2B3C]"
           >
             Partner Access
           </Link>
@@ -78,7 +78,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-sm border border-[#C4A574]/45 text-[#1A2B3C] md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-sm border border-[#C4A574]/45 text-[#1A2B3C] lg:hidden"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}
@@ -88,7 +88,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-t border-[#C4A574]/30 px-4 py-4 md:hidden">
+        <div className="border-t border-[#C4A574]/30 px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-1 text-[13px] font-medium tracking-[0.16em] text-[#1A2B3C]/80">
             {navLinks.map((link) => (
               <Link

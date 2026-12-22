@@ -26,8 +26,8 @@ const legendItems = [
     ),
   },
   {
-    href: "/middle-course",
-    label: "The Middle Course",
+    href: "/flight-envelope",
+    label: "The Daedalus Flight Envelope",
     symbol: (
       <>
         <path

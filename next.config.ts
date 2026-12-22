@@ -31,7 +31,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/:slug",
-        destination: "/middle-course/:slug",
+        destination: "/flight-envelope/:slug",
+        permanent: true,
+      },
+      {
+        source: "/middle-course",
+        destination: "/flight-envelope",
+        permanent: true,
+      },
+      {
+        source: "/middle-course/:slug",
+        destination: "/flight-envelope/:slug",
         permanent: true,
       },
     ];

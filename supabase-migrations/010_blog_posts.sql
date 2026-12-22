@@ -1,4 +1,4 @@
--- Public journal, The Middle Course, edited from Mission Control.
+-- Public journal, The Daedalus Flight Envelope, edited from Mission Control.
 -- Run in the Supabase SQL Editor.
 
 BEGIN;

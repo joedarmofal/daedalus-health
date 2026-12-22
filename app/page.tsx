@@ -75,7 +75,7 @@ export default async function Home() {
           <TopographicPattern className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(249,248,243,0.08),_transparent_58%)]" />
 
-          <MapLegend className="absolute top-6 right-4 z-10 hidden w-48 sm:right-8 lg:block" />
+          <MapLegend className="absolute top-6 right-4 z-10 hidden w-56 sm:right-8 lg:block" />
 
           <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 lg:py-32">
             <Image
@@ -123,7 +123,7 @@ export default async function Home() {
               </Link>
             </div>
 
-            <div className="mt-12 w-full max-w-xs lg:hidden">
+            <div className="mt-12 w-full max-w-sm lg:hidden">
               <MapLegend />
             </div>
 

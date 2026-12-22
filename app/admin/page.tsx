@@ -138,7 +138,7 @@ export default async function AdminHomePage({
             Public journal
           </p>
           <h2 className="mt-2 font-serif text-xl font-medium text-[#1A2B3C]">
-            The Middle Course
+            The Daedalus Flight Envelope
           </h2>
           <p className="mt-2 text-sm leading-6 text-[#1A2B3C]/65">
             Write, edit, and publish notes for the public journal linked from
