@@ -8,11 +8,25 @@ import {
   type BlogStatus,
 } from "@/lib/blog-shared";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import {
+  useState,
+  type ClipboardEvent,
+  type FormEvent,
+} from "react";
 import { deleteBlogPost, saveBlogPost } from "./actions";
 
 const inputClass =
   "mt-1.5 w-full rounded-sm border border-[#1A2B3C]/20 bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-[#1A2B3C] outline-none placeholder:text-[#1A2B3C]/40 focus:border-[#C4A574] focus:ring-2 focus:ring-[#C4A574]/20";
+
+function valueAfterPaste(
+  event: ClipboardEvent<HTMLInputElement | HTMLTextAreaElement>,
+): string {
+  const field = event.currentTarget;
+  const pasted = event.clipboardData.getData("text");
+  const start = field.selectionStart ?? field.value.length;
+  const end = field.selectionEnd ?? field.value.length;
+  return field.value.slice(0, start) + pasted + field.value.slice(end);
+}
 
 export function BlogEditor({ post }: { post?: BlogPost }) {
   const router = useRouter();
@@ -32,13 +46,23 @@ export function BlogEditor({ post }: { post?: BlogPost }) {
     setError(null);
     setMessage(null);
 
+    const fields = new FormData(event.currentTarget);
+    const nextTitle = String(fields.get("title") ?? "");
+    const nextSlug = String(fields.get("slug") ?? "");
+    const nextExcerpt = String(fields.get("excerpt") ?? "");
+    const nextBody = String(fields.get("body") ?? "");
+    const nextStatus =
+      String(fields.get("status") ?? "draft") === "published"
+        ? "published"
+        : "draft";
+
     const formData = new FormData();
     if (post?.id) formData.set("id", post.id);
-    formData.set("title", title);
-    formData.set("slug", slug || slugifyBlogTitle(title));
-    formData.set("excerpt", excerpt);
-    formData.set("body", body);
-    formData.set("status", status);
+    formData.set("title", nextTitle);
+    formData.set("slug", nextSlug || slugifyBlogTitle(nextTitle));
+    formData.set("excerpt", nextExcerpt);
+    formData.set("body", nextBody);
+    formData.set("status", nextStatus);
 
     const result = await saveBlogPost(formData);
     setSaveState("idle");
@@ -48,7 +72,7 @@ export function BlogEditor({ post }: { post?: BlogPost }) {
       return;
     }
 
-    setMessage(status === "published" ? "Published." : "Draft saved.");
+    setMessage(nextStatus === "published" ? "Published." : "Draft saved.");
     if (!post?.id && result.id) {
       router.push(`/admin/blog/${result.id}`);
       router.refresh();
@@ -95,9 +119,19 @@ export function BlogEditor({ post }: { post?: BlogPost }) {
         <label className="block">
           <span className="text-sm font-medium text-[#1A2B3C]">Title</span>
           <input
+            id="title"
+            name="title"
             value={title}
             onChange={(event) => {
               const next = event.target.value;
+              setTitle(next);
+              if (!slugTouched) {
+                setSlug(slugifyBlogTitle(next));
+              }
+            }}
+            onPaste={(event) => {
+              event.preventDefault();
+              const next = valueAfterPaste(event);
               setTitle(next);
               if (!slugTouched) {
                 setSlug(slugifyBlogTitle(next));
@@ -110,10 +144,17 @@ export function BlogEditor({ post }: { post?: BlogPost }) {
         <label className="block">
           <span className="text-sm font-medium text-[#1A2B3C]">URL slug</span>
           <input
+            id="slug"
+            name="slug"
             value={slug}
             onChange={(event) => {
               setSlugTouched(true);
               setSlug(event.target.value);
+            }}
+            onPaste={(event) => {
+              event.preventDefault();
+              setSlugTouched(true);
+              setSlug(valueAfterPaste(event));
             }}
             placeholder="the-note-title"
             className={inputClass}
@@ -125,8 +166,14 @@ export function BlogEditor({ post }: { post?: BlogPost }) {
         <label className="block">
           <span className="text-sm font-medium text-[#1A2B3C]">Excerpt</span>
           <textarea
+            id="excerpt"
+            name="excerpt"
             value={excerpt}
             onChange={(event) => setExcerpt(event.target.value)}
+            onPaste={(event) => {
+              event.preventDefault();
+              setExcerpt(valueAfterPaste(event));
+            }}
             rows={3}
             className={inputClass}
             placeholder="A short summary for the journal index."
@@ -135,8 +182,14 @@ export function BlogEditor({ post }: { post?: BlogPost }) {
         <label className="block">
           <span className="text-sm font-medium text-[#1A2B3C]">Note</span>
           <textarea
+            id="body"
+            name="body"
             value={body}
             onChange={(event) => setBody(event.target.value)}
+            onPaste={(event) => {
+              event.preventDefault();
+              setBody(valueAfterPaste(event));
+            }}
             required
             rows={16}
             className={inputClass}
@@ -148,8 +201,17 @@ export function BlogEditor({ post }: { post?: BlogPost }) {
         <label className="block sm:max-w-xs">
           <span className="text-sm font-medium text-[#1A2B3C]">Status</span>
           <select
+            id="status"
+            name="status"
             value={status}
             onChange={(event) => setStatus(event.target.value as BlogStatus)}
+            onPaste={(event) => {
+              const pasted = event.clipboardData.getData("text").trim().toLowerCase();
+              if (pasted === "draft" || pasted === "published") {
+                event.preventDefault();
+                setStatus(pasted);
+              }
+            }}
             className={inputClass}
           >
             {BLOG_STATUSES.map((item) => (
