@@ -1,3 +1,9 @@
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+} from "@/lib/site-metadata";
+import { publicAppUrl } from "@/lib/public-url";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist_Mono, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
@@ -19,27 +25,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://daedalushealth.ai"),
+  metadataBase: new URL(publicAppUrl()),
   title: {
-    default: "Daedalus Health — AI Leadership for Life",
-    template: "%s · Daedalus Health",
+    default: SITE_TITLE,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    "Guiding health system executives and clinical leaders through AI governance, augmented intelligence, and safe clinical integration.",
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Daedalus Health — AI Leadership for Life",
-    description:
-      "Guiding health system executives and clinical leaders through AI governance, augmented intelligence, and safe clinical integration.",
-    url: "https://daedalushealth.ai",
-    siteName: "Daedalus Health",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daedalus Health — AI Leadership for Life",
-    description:
-      "Guiding health system executives and clinical leaders through AI governance, augmented intelligence, and safe clinical integration.",
   },
 };
 

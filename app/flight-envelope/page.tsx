@@ -8,13 +8,15 @@ import {
   formatBlogDate,
   listPublishedBlogPosts,
 } from "@/lib/blog";
+import { pageShareMetadata } from "@/lib/site-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageShareMetadata({
   title: BLOG_NAME,
   description: BLOG_TAGLINE,
-};
+  path: BLOG_PATH,
+});
 
 export default async function FlightEnvelopeIndexPage() {
   const { posts } = await listPublishedBlogPosts();

@@ -7,13 +7,25 @@ import { SiteHeader } from "@/components/site-header";
 import { TopographicPattern } from "@/components/topographic-pattern";
 import { fetchHealthcareAiNews } from "@/lib/healthcare-news";
 import {
+  pageShareMetadata,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from "@/lib/site-metadata";
+import {
   Brain,
   HeartPulse,
   Scale,
   ShieldCheck,
 } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = pageShareMetadata({
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 const pillars = [
   {

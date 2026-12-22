@@ -7,6 +7,7 @@ import {
   formatBlogDate,
   getPublishedBlogPost,
 } from "@/lib/blog";
+import { pageShareMetadata } from "@/lib/site-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,10 +23,15 @@ export async function generateMetadata({
     return { title: BLOG_NAME };
   }
 
-  return {
+  const description = post.excerpt || `${post.title} · ${BLOG_NAME}`;
+
+  return pageShareMetadata({
     title: post.title,
-    description: post.excerpt || `${post.title} · ${BLOG_NAME}`,
-  };
+    description,
+    path: `${BLOG_PATH}/${post.slug}`,
+    type: "article",
+    publishedTime: post.published_at ?? post.created_at,
+  });
 }
 
 export default async function FlightEnvelopePostPage({
