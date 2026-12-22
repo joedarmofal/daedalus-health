@@ -4,7 +4,9 @@ export const revalidate = 3600;
 
 export async function GET() {
   try {
-    const items = await fetchHealthcareAiNews();
+    const items = (await fetchHealthcareAiNews()).filter((item) =>
+      item.link.startsWith("https://"),
+    );
     return Response.json(
       { items },
       {

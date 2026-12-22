@@ -64,7 +64,9 @@ const frameworkSteps = [
 ];
 
 export default async function Home() {
-  const headlines = await fetchHealthcareAiNews();
+  const headlines = (await fetchHealthcareAiNews()).filter((item) =>
+    item.link.startsWith("https://"),
+  );
 
   return (
     <div className="flex min-h-full flex-col bg-[#1A2B3C]">

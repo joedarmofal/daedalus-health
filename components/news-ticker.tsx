@@ -3,13 +3,21 @@
 import type { HealthcareNewsItem } from "@/lib/healthcare-news-types";
 import { useEffect, useState } from "react";
 
+function isSecureHeadline(item: HealthcareNewsItem): boolean {
+  try {
+    return new URL(item.link).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export function NewsTicker({
   initialItems = [],
 }: {
   initialItems?: HealthcareNewsItem[];
 }) {
   const [items, setItems] = useState<HealthcareNewsItem[] | null>(
-    initialItems.length > 0 ? initialItems : null,
+    initialItems.length > 0 ? initialItems.filter(isSecureHeadline) : null,
   );
 
   useEffect(() => {
@@ -17,12 +25,12 @@ export function NewsTicker({
 
     async function load() {
       try {
-        const response = await fetch("/api/news");
+        const response = await fetch("/api/news", { cache: "no-store" });
         const payload = (await response.json()) as {
           items?: HealthcareNewsItem[];
         };
         if (!cancelled && Array.isArray(payload.items)) {
-          setItems(payload.items);
+          setItems(payload.items.filter(isSecureHeadline));
         } else if (!cancelled && initialItems.length === 0) {
           setItems([]);
         }
@@ -50,7 +58,7 @@ export function NewsTicker({
           HEALTHCARE AI NEWS
         </p>
         <p className="text-[10px] tracking-wide text-[#F9F8F3]/40">
-          Headlines via public RSS feeds
+          U.S. headlines from secure HTTPS sources
         </p>
       </div>
 
