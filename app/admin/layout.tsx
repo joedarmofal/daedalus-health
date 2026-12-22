@@ -77,6 +77,12 @@ export default async function AdminLayout({
                 >
                   Vendors
                 </Link>
+                <Link
+                  href="/admin/blog"
+                  className="transition hover:text-[#C4A574]"
+                >
+                  Journal
+                </Link>
               </nav>
               <Link
                 href="/"

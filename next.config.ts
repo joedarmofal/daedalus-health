@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
         destination: "/trust/:path*",
         permanent: true,
       },
+      {
+        source: "/blog/:slug",
+        destination: "/middle-course/:slug",
+        permanent: true,
+      },
     ];
   },
 };

@@ -27,6 +27,9 @@ export function SiteFooter() {
           <Link href="/#about" className="hover:text-[#C4A574]">
             About
           </Link>
+          <Link href="/middle-course" className="hover:text-[#C4A574]">
+            The Middle Course
+          </Link>
           <Link href="/privacy" className="hover:text-[#C4A574]">
             Privacy Policy
           </Link>

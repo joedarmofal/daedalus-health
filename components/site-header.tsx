@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/#governance", label: "Governance" },
   { href: "/emergency-services", label: "Emergency Services" },
   { href: "/#about", label: "About" },
+  { href: "/middle-course", label: "Middle Course" },
   { href: "/trust", label: "Trust" },
 ];
 

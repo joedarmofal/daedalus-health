@@ -26,6 +26,22 @@ const legendItems = [
     ),
   },
   {
+    href: "/middle-course",
+    label: "The Middle Course",
+    symbol: (
+      <>
+        <path
+          d="M3 9.5 C7 9.5 8 3.5 12 3.5 C16 3.5 17 9.5 21 9.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+        />
+        <circle cx="12" cy="3.5" r="1.15" fill="currentColor" />
+      </>
+    ),
+  },
+  {
     href: "/#about",
     label: "About",
     symbol: (

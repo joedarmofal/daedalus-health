@@ -123,6 +123,10 @@ export default async function Home() {
               </Link>
             </div>
 
+            <div className="mt-12 w-full max-w-xs lg:hidden">
+              <MapLegend />
+            </div>
+
             <div className="mt-16 flex flex-col items-center border-t border-[#C4A574]/20 pt-14">
               <p className="text-xs font-semibold tracking-[0.28em] text-[#C4A574]">
                 CORE VALUES

@@ -14,6 +14,8 @@ const RESERVED_SLUGS = new Set([
   "emergency-services",
   "trust",
   "security",
+  "blog",
+  "middle-course",
 ]);
 
 export function isReservedOrgSlug(slug: string): boolean {
